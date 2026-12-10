@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koblenz Travel Journal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">K</span><span>Koblenz <small>TRAVEL JOURNAL</small></span></a>
+    <nav><a href="#discover">Discover</a><a href="#map-section">Map</a><a href="#memories">My memories</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR PERSONAL CITY GUIDE</p>
+        <h1>Discover <em>Koblenz.</em></h1>
+        <p class="hero-text">Where the Rhine meets the Moselle. Save the places you visit, collect little moments, and make your own travel story.</p>
+        <a class="button button-light" href="#discover">Explore the city <span>→</span></a>
+      </div>
+      <div class="hero-note"><span>GERMANY · RHINELAND-PALATINATE</span><strong>Two rivers.<br>One beautiful city.</strong></div>
+    </section>
+
+    <section class="intro section-wrap" id="discover">
+      <div><p class="eyebrow">START EXPLORING</p><h2>Places worth<br><em>remembering.</em></h2></div>
+      <p class="intro-text">A few Koblenz favourites to get you started. Mark places as visited, add your own discoveries, and keep everything together in one journal.</p>
+    </section>
+
+    <section class="section-wrap">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search places..." aria-label="Search places">
+        <select id="filter" aria-label="Filter places"><option value="all">All places</option><option value="visited">Visited</option><option value="todo">Want to visit</option></select>
+        <button class="button button-dark" id="add-place">+ Add a place</button>
+      </div>
+      <div id="places" class="places-grid"></div>
+    </section>
+
+    <section class="map-section" id="map-section">
+      <div class="section-wrap map-layout">
+        <div><p class="eyebrow">FIND YOUR WAY</p><h2>Koblenz on<br><em>the map.</em></h2><p class="muted">Explore the city's riverside landmarks and save the places you want to see.</p></div>
+        <div id="map" role="application" aria-label="Map of Koblenz"></div>
+      </div>
+    </section>
+
+    <section class="section-wrap memories-section" id="memories">
+      <div class="memories-heading"><div><p class="eyebrow">THE LITTLE MOMENTS</p><h2>Your travel <em>memories.</em></h2></div><button class="button button-dark" id="add-memory">+ Add a memory</button></div>
+      <div id="memories-list" class="memories-grid"></div>
+    </section>
+  </main>
+
+  <footer><span>KOBLENZ TRAVEL JOURNAL</span><span>Made for your own adventures · Germany</span></footer>
+
+  <dialog id="place-dialog">
+    <form method="dialog" id="place-form">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR CITY GUIDE</p><h2 id="place-dialog-title">Add a place</h2>
+      <label>Place name<input name="name" required placeholder="e.g. A lovely café"></label>
+      <label>Short description<textarea name="description" rows="3" placeholder="What makes it special?"></textarea></label>
+      <label>Category<input name="category" placeholder="e.g. Food, Viewpoint, History"></label>
+      <label>Latitude<input name="lat" type="number" step="any" placeholder="50.3569"></label>
+      <label>Longitude<input name="lng" type="number" step="any" placeholder="7.5889"></label>
+      <button class="button button-dark" type="submit">Save place</button>
+    </form>
+  </dialog>
+
+  <dialog id="memory-dialog">
+    <form method="dialog" id="memory-form">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">SAVE THE MOMENT</p><h2>Add a memory</h2>
+      <label>Title<input name="title" required placeholder="A beautiful afternoon"></label>
+      <label>Date<input name="date" type="date"></label>
+      <label>Your note<textarea name="note" rows="4" placeholder="What do you want to remember?"></textarea></label>
+      <label>Photo (optional)<input name="photo" type="file" accept="image/*"></label>
+      <button class="button button-dark" type="submit">Save memory</button>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
